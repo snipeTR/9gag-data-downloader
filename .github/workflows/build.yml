@@ -1,0 +1,65 @@
+# Windows'ta test + release derleme. Her push'ta exe "artifact" olarak yüklenir;
+# v* etiketi (ör. v0.1.0) atılınca exe bir GitHub Release'e eklenir.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: src-tauri
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      # Gerçek döküm repoda olmadığı için ona bağlı testler kendini atlar.
+      - name: Test
+        run: cargo test --locked
+
+      - name: Release derleme (arayüz exe'ye gömülü)
+        run: cargo build --release --locked --features custom-protocol
+
+      - name: Exe adı
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item target/release/ninegag-indirici.exe out/9gag-indirici.exe
+          Get-Item out/9gag-indirici.exe | Format-List Name, Length
+          (Get-FileHash out/9gag-indirici.exe -Algorithm SHA256).Hash | Tee-Object out/9gag-indirici.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 9gag-indirici-windows
+          path: |
+            src-tauri/out/9gag-indirici.exe
+            src-tauri/out/9gag-indirici.exe.sha256
+          if-no-files-found: error
+
+      - name: GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            src-tauri/out/9gag-indirici.exe
+            src-tauri/out/9gag-indirici.exe.sha256
+          generate_release_notes: true

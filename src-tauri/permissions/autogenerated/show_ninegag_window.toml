@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-show-ninegag-window"
+description = "Enables the show_ninegag_window command without any pre-configured scope."
+commands.allow = ["show_ninegag_window"]
+
+[[permission]]
+identifier = "deny-show-ninegag-window"
+description = "Denies the show_ninegag_window command without any pre-configured scope."
+commands.deny = ["show_ninegag_window"]

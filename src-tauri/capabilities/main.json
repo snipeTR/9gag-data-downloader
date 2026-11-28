@@ -1,0 +1,27 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Ana pencere: yerel arayüz. Uzak içerik YOK. ninegag_report bu pencereye verilmez.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:allow-open",
+    "allow-initial-state",
+    "allow-load-export",
+    "allow-summary",
+    "allow-anonymize-export",
+    "allow-start-download",
+    "allow-control",
+    "allow-open-login",
+    "allow-show-ninegag-window",
+    "allow-reset-browser-profile",
+    "allow-open-folder",
+    "allow-quit",
+    "allow-app-info",
+    "allow-set-intro-seen",
+    "allow-monitors",
+    "allow-set-monitor",
+    "allow-speed",
+    "allow-set-speed"
+  ]
+}

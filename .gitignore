@@ -1,0 +1,37 @@
+# Personal 9GAG export — NEVER commit
+Your 9GAG data.html
+*9GAG*data*.html
+
+# Downloaded content
+/uploads/
+/saved/
+/upvotes/
+/downvotes/
+/comments/
+*.part
+
+# WebView2 profile (9GAG cookies, maybe a login) — NEVER commit
+/webview-veri/
+**/webview-veri/
+
+# Rust
+/target/
+/src-tauri/target/
+/src-tauri/gen/
+**/*.rs.bk
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Built exe (shipped via GitHub Releases)
+/dist/
+
+# Exe run from the repo root + personal settings
+/9gag-indirici.exe
+/ayarlar.json
+/webview-data/
+**/webview-data/
+/settings.json

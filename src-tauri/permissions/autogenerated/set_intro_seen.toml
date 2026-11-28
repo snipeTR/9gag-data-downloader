@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-intro-seen"
+description = "Enables the set_intro_seen command without any pre-configured scope."
+commands.allow = ["set_intro_seen"]
+
+[[permission]]
+identifier = "deny-set-intro-seen"
+description = "Denies the set_intro_seen command without any pre-configured scope."
+commands.deny = ["set_intro_seen"]

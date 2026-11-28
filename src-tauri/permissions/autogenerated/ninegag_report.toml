@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ninegag-report"
+description = "Enables the ninegag_report command without any pre-configured scope."
+commands.allow = ["ninegag_report"]
+
+[[permission]]
+identifier = "deny-ninegag-report"
+description = "Denies the ninegag_report command without any pre-configured scope."
+commands.deny = ["ninegag_report"]

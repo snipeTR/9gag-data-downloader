@@ -1,0 +1,47 @@
+[package]
+name = "ninegag-indirici"
+version = "0.2.0"
+description = "Archive the media behind your 9GAG data export"
+license = "AGPL-3.0-or-later"
+edition = "2021"
+publish = false
+
+[lib]
+name = "indirici"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ninegag-indirici"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4.45", features = ["serde"] }
+csv = "1.4.0"
+futures-util = "0.3.34"
+regex = "1.13.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["native-tls", "cookies", "stream", "gzip", "http2", "charset"] }
+scraper = "0.29.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sys-locale = "0.3.2"
+tauri = "2"
+tauri-plugin-dialog = "2"
+tokio = { version = "1.54.1", features = ["sync", "time", "macros", "fs", "io-util", "rt"] }
+url = "2.5.9"
+
+[build-dependencies]
+tauri-build = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[features]
+# Release derlemede arayüz dosyalarını exe içine gömer (tauri-cli olmadan derlerken gerekli).
+custom-protocol = ["tauri/custom-protocol"]

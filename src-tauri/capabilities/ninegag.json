@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "ninegag",
+  "description": "9GAG penceresi (uzak içerik): SADECE ninegag_report, SADECE https://9gag.com adresinden.",
+  "windows": ["ninegag"],
+  "remote": {
+    "urls": ["https://9gag.com/*"]
+  },
+  "permissions": ["allow-ninegag-report"]
+}

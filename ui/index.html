@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>9GAG Data Downloader</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 0. File not found -->
+  <section id="s-missing" class="screen" hidden>
+    <header class="bar">
+      <h1 data-i18n="missing_title"></h1>
+      <button class="ghost help-btn" data-i18n-title="help">?</button>
+    </header>
+    <p class="muted"><span data-i18n="missing_searched"></span> <code id="missing-dir"></code></p>
+    <p data-i18n="missing_body"></p>
+    <div id="dropzone" class="dropzone" data-i18n="dropzone"></div>
+    <div class="actions">
+      <button id="btn-pick" class="primary" data-i18n="choose_file"></button>
+      <button id="btn-quit" data-i18n="quit"></button>
+    </div>
+    <p id="missing-error" class="error" hidden></p>
+  </section>
+
+  <!-- Multiple exports -->
+  <section id="s-choose" class="screen" hidden>
+    <h1 data-i18n="choose_title"></h1>
+    <p class="muted" data-i18n="choose_body"></p>
+    <ul id="choose-list" class="choose"></ul>
+    <div class="actions"><button id="btn-pick2" data-i18n="choose_other"></button></div>
+  </section>
+
+  <!-- 1. Info -->
+  <section id="s-info" class="screen" hidden>
+    <header class="bar">
+      <div>
+        <h1 data-i18n="app_title"></h1>
+        <div class="muted"><span data-i18n="file"></span> <span id="info-file"></span> <span id="info-anon" class="tag" data-i18n="anon_tag" hidden></span></div>
+      </div>
+      <div class="row">
+        <button id="btn-other" class="ghost" data-i18n="other_file"></button>
+        <button id="btn-reset-profile" class="ghost" data-i18n="reset_profile" data-i18n-title="reset_profile_tip"></button>
+        <button class="ghost help-btn" data-i18n-title="help">?</button>
+      </div>
+    </header>
+    <div id="info-warnings" class="banner info" hidden></div>
+    <h2 data-i18n="account"></h2>
+    <table id="account" class="kv"></table>
+    <h2 data-i18n="content"></h2>
+    <table class="grid">
+      <thead><tr>
+        <th data-i18n="th_category"></th><th class="num" data-i18n="th_count"></th>
+        <th data-i18n="th_first"></th><th data-i18n="th_last"></th><th class="num" data-i18n="th_downloaded"></th>
+      </tr></thead>
+      <tbody id="cats"></tbody>
+    </table>
+    <p class="muted"><span data-i18n="ip_addresses"></span> <span id="ip-count"></span> <button id="btn-ips" class="link" data-i18n="show"></button></p>
+    <table id="ips" class="grid small" hidden></table>
+    <div class="actions sticky">
+      <button id="btn-anon" data-i18n="anonymize"></button>
+      <button id="btn-download" class="primary" data-i18n="download"></button>
+    </div>
+  </section>
+
+  <!-- 2. Select -->
+  <section id="s-select" class="screen" hidden>
+    <header class="bar">
+      <h1 data-i18n="select_title"></h1>
+      <button class="ghost help-btn" data-i18n-title="help">?</button>
+    </header>
+    <div id="sel-cats" class="checks"></div>
+    <div class="actions left"><button id="btn-all" class="ghost" data-i18n="select_all"></button></div>
+
+    <div id="login-box" class="banner warn">
+      <div><span data-i18n="login_warn"></span><br />
+        <span data-i18n="login_label"></span> <b id="login-state"></b></div>
+      <div class="row">
+        <button id="btn-login" data-i18n="login_btn"></button>
+        <button id="btn-reset-profile2" class="ghost" data-i18n="reset_profile" data-i18n-title="reset_profile_tip"></button>
+      </div>
+    </div>
+
+    <h2 data-i18n="mode_title"></h2>
+    <label class="radio"><input type="radio" name="mode" value="auto" checked />
+      <span><b data-i18n="mode_auto"></b><span data-i18n="mode_auto_desc"></span></span></label>
+    <label class="radio"><input type="radio" name="mode" value="web_view" />
+      <span><b data-i18n="mode_web"></b><span data-i18n="mode_web_desc"></span> <span id="mode-hint" class="tag" data-i18n="recommended" hidden></span></span></label>
+    <label class="check"><input type="checkbox" id="opt-show" /> <span data-i18n="opt_show"></span></label>
+    <label class="check"><input type="checkbox" id="opt-offscreen" /> <span data-i18n="opt_offscreen"></span></label>
+    <label class="check"><span data-i18n="opt_monitor"></span> <select id="opt-monitor"></select></label>
+
+    <p class="muted"><span data-i18n="target"></span> <code id="sel-target"></code></p>
+    <div class="actions">
+      <button id="btn-back" data-i18n="back"></button>
+      <button id="btn-start" class="primary" data-i18n="start"></button>
+    </div>
+  </section>
+
+  <!-- 3. Progress -->
+  <section id="s-progress" class="screen" hidden>
+    <div id="b-challenge" class="banner warn" hidden>
+      <div><b data-i18n="ch_title"></b><br />
+        <span data-i18n="ch_body"></span>
+        <div class="muted" id="ch-count"></div></div>
+      <div class="row">
+        <button id="ch-front" data-i18n="ch_front"></button>
+        <button id="ch-wait" data-i18n="ch_wait"></button>
+        <button id="ch-now" class="ghost" data-i18n="ch_now"></button>
+      </div>
+    </div>
+    <div id="b-paused" class="banner warn" hidden>
+      <div id="paused-text"></div>
+      <div class="row"><button id="btn-resume" class="primary" data-i18n="resume"></button></div>
+    </div>
+    <div id="b-wait" class="banner info" hidden>
+      <div id="wait-text"></div>
+      <div class="row"><button id="wait-now" class="ghost" data-i18n="try_now"></button></div>
+    </div>
+    <div id="b-login" class="banner info" data-i18n="login_banner" hidden></div>
+
+    <h1 data-i18n="progress_title"></h1>
+    <div class="muted"><span data-i18n="mode_label"></span> <span id="p-mode"></span> · <span data-i18n="login_label2"></span> <span id="p-login"></span></div>
+    <div id="p-cats" class="bars"></div>
+    <div class="current">
+      <div><span data-i18n="now"></span> <span id="p-current">–</span></div>
+      <div class="bar-outer thin"><div id="p-bytes" class="bar-inner"></div></div>
+      <div id="p-bytes-text" class="muted small"></div>
+    </div>
+    <div id="p-counts" class="counts"></div>
+    <div class="speed">
+      <span data-i18n="speed"></span>
+      <button id="sp-minus" data-i18n-title="speed_down">−</button>
+      <b id="sp-val">1×</b>
+      <button id="sp-plus" data-i18n-title="speed_up">+</button>
+      <span id="sp-info" class="muted small"></span>
+    </div>
+    <div id="sp-warn" class="muted small" data-i18n="speed_warn" hidden></div>
+    <h2 data-i18n="recent"></h2>
+    <ul id="p-log" class="log"></ul>
+    <div class="actions sticky">
+      <button id="btn-cancel" data-i18n="stop"></button>
+      <button id="btn-login2" data-i18n="login_btn"></button>
+      <button id="btn-show" class="ghost" data-i18n="show_9gag"></button>
+    </div>
+  </section>
+
+  <!-- 4. Summary -->
+  <section id="s-summary" class="screen" hidden>
+    <h1 id="sum-title"></h1>
+    <table class="grid">
+      <thead><tr>
+        <th data-i18n="th_category"></th><th class="num" data-i18n="c_downloaded"></th><th class="num" data-i18n="c_deleted"></th>
+        <th class="num" data-i18n="c_login"></th><th class="num" data-i18n="c_nomedia"></th><th class="num" data-i18n="c_error"></th>
+        <th class="num" data-i18n="c_skipped"></th><th></th>
+      </tr></thead>
+      <tbody id="sum-rows"></tbody>
+    </table>
+    <div class="actions">
+      <button id="btn-retry"></button>
+      <button id="btn-home" class="primary" data-i18n="home"></button>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div id="modal-actions" class="actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

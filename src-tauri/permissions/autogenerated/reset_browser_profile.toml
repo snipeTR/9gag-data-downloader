@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-reset-browser-profile"
+description = "Enables the reset_browser_profile command without any pre-configured scope."
+commands.allow = ["reset_browser_profile"]
+
+[[permission]]
+identifier = "deny-reset-browser-profile"
+description = "Denies the reset_browser_profile command without any pre-configured scope."
+commands.deny = ["reset_browser_profile"]
