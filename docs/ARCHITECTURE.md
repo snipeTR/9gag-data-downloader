@@ -117,4 +117,4 @@ cargo build --release --features custom-protocol      # release, UI embedded
 
 Without `custom-protocol` a release exe can't find its UI. The binary is called `ninegag-indirici.exe` (Cargo targets can't start with a digit); CI and releases ship it as `9gag-indirici.exe`.
 
-Dev knobs (debug builds): `NINEGAG_BASE_DIR` (use another folder than the exe's), `NINEGAG_DEBUG_PORT` (WebView2 remote debugging port), `NINEGAG_LANG`.
+Environment variables: `NINEGAG_LANG` (`tr`/`en`) and `NINEGAG_BASE_DIR` (use another folder than the exe's) work in every build; `NINEGAG_DEBUG_PORT` (WebView2 remote debugging port) only in debug builds. User-facing list: README → "Options & settings".

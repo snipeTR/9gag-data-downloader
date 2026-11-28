@@ -57,6 +57,82 @@ File names start with the date you saved/voted/commented, so they sort nicely.
 
 **Where's my data?** Only on your PC: next to the exe. Nothing is uploaded anywhere. "Reset browser profile" wipes the app's cookies and logins.
 
+## Options & settings
+
+Most things are buttons in the app. The few that aren't are listed here.
+
+### Language
+
+The UI follows your **Windows display language**: Turkish Windows gets Turkish, everything else gets English. To force a language, set the `NINEGAG_LANG` environment variable to `en` or `tr` before starting the exe.
+
+```powershell
+# PowerShell, this window only
+$env:NINEGAG_LANG = "en"; .\9gag-indirici.exe
+```
+
+```bat
+:: start-english.bat, put it next to the exe and double-click it
+@echo off
+set "NINEGAG_LANG=en"
+start "" "%~dp09gag-indirici.exe"
+```
+
+```bat
+:: Permanent for your user account (takes effect for newly started programs)
+setx NINEGAG_LANG en
+:: undo
+reg delete HKCU\Environment /v NINEGAG_LANG /f
+```
+
+Any value starting with `tr` means Turkish; anything else means English.
+
+### Command line
+
+| Usage | What it does |
+|---|---|
+| `9gag-indirici.exe` | Looks for `Your 9GAG data.html` (or any `*9GAG*data*.html`) next to the exe |
+| `9gag-indirici.exe "D:\backup\Your 9GAG data.html"` | Opens that file instead. The first argument ending in `.html`/`.htm` is used |
+| Drag the HTML onto the exe | Same as above |
+
+### Environment variables
+
+| Variable | Values | What it does |
+|---|---|---|
+| `NINEGAG_LANG` | `en`, `tr` | Forces the UI language (see above) |
+| `NINEGAG_BASE_DIR` | a folder path | Puts downloads, `settings.json` and the browser profile in that folder instead of next to the exe |
+| `NINEGAG_DEBUG_PORT` | a port number, e.g. `9222` | **Developer builds only** (ignored by release exes): opens the WebView2 remote-debugging port |
+
+### `settings.json`
+
+Created next to the exe the first time you change something. The app writes it for you, but you can edit it while the app is closed.
+
+```json
+{ "monitor": 2, "speed": 1.0, "intro_seen": true }
+```
+
+| Key | Values | Same as |
+|---|---|---|
+| `monitor` | `1` = primary display, `2`, `3`… = the others, left to right | "Open windows on this display" on the Download screen. If not set: display 2 when you have two or more, otherwise display 1 |
+| `speed` | `0.125` … `16`, rounded to the nearest power of two (`1` = default, ~20 posts/min) | the **−** / **+** buttons |
+| `intro_seen` | `true` / `false` | `false` shows the welcome screen again on the next start (or just click **?**) |
+
+### Keyboard shortcuts
+
+| Key | Where | Action |
+|---|---|---|
+| `Enter` | Info screen | Download |
+| `Esc` | Category selection | Back |
+| `Ctrl+O` | "Couldn't find the file" screen | Choose file |
+
+### Files next to the exe
+
+| Path | What it is |
+|---|---|
+| `uploads\`, `saved\`, `upvotes\`, `downvotes\`, `comments\` | Downloaded media plus `index.csv` per category. Delete a row (or the file) and it gets downloaded again on the next run |
+| `webview-data\` | The 9GAG window's browser profile (cookies, login). Delete it, or use **Reset browser profile**, to log out |
+| `settings.json` | Settings (see above) |
+| `Your 9GAG data_anon.html` | Created by **Anonymize**. Your original file is never changed |
+
 ## Build from source
 
 ```powershell
@@ -123,5 +199,48 @@ Your export contains your email and IP addresses. `.gitignore` keeps exports, do
 **Ban yer miyim?** Postları tek tek, arada bekleyerek ve dürüst bir User-Agent ile çeker. Hızı 8–16×'e çıkarırsan hız sınırı ve CAPTCHA ihtimali artar. 🐌
 
 **Verilerim nerede?** Sadece senin bilgisayarında, exe'nin yanında. Hiçbir yere yüklenmez. "Tarayıcı profilini sıfırla" uygulamanın çerezlerini ve oturumlarını siler.
+
+### Ayarlar ve komut satırı
+
+**Dil:** Arayüz Windows görüntüleme diline göre seçilir: Türkçe Windows'ta Türkçe, diğer dillerde İngilizce. Dili zorlamak için exe'yi başlatmadan önce `NINEGAG_LANG` ortam değişkenini `tr` ya da `en` yap:
+
+```powershell
+# PowerShell, sadece bu pencere için
+$env:NINEGAG_LANG = "en"; .\9gag-indirici.exe
+```
+
+```bat
+:: ingilizce-baslat.bat, exe'nin yanına koy ve çift tıkla
+@echo off
+set "NINEGAG_LANG=en"
+start "" "%~dp09gag-indirici.exe"
+```
+
+```bat
+:: Kalıcı olarak (yeni açılan programlarda geçerli olur)
+setx NINEGAG_LANG en
+:: geri almak için
+reg delete HKCU\Environment /v NINEGAG_LANG /f
+```
+
+| Komut / değişken | Ne yapar |
+|---|---|
+| `9gag-indirici.exe` | Exe'nin yanında `Your 9GAG data.html` (ya da `*9GAG*data*.html`) arar |
+| `9gag-indirici.exe "D:\yedek\Your 9GAG data.html"` | O dosyayı açar (`.html`/`.htm` ile biten ilk argüman). HTML'i exe'nin üstüne sürüklemek de aynı işi yapar |
+| `NINEGAG_LANG=tr\|en` | Arayüz dilini zorlar |
+| `NINEGAG_BASE_DIR=<klasör>` | İndirmeler, `settings.json` ve tarayıcı profili exe'nin yanı yerine bu klasöre gider |
+| `NINEGAG_DEBUG_PORT=<port>` | **Sadece geliştirici derlemelerinde** WebView2 uzaktan hata ayıklama portunu açar (sürüm exe'si yok sayar) |
+
+**`settings.json`** (exe'nin yanında, uygulama kapalıyken elle düzenlenebilir):
+
+| Anahtar | Değerler | Karşılığı |
+|---|---|---|
+| `monitor` | `1` = ana ekran, `2`, `3`… = diğerleri, soldan sağa | İndirme ekranındaki "Pencereleri bu ekranda aç". Ayarlanmamışsa: 2+ ekran varsa 2. ekran, yoksa 1 |
+| `speed` | `0.125` … `16`, en yakın 2'nin kuvvetine yuvarlanır (`1` = varsayılan, dakikada ~20 post) | **−** / **+** butonları |
+| `intro_seen` | `true` / `false` | `false` yaparsan karşılama ekranı bir sonraki açılışta yine gelir (ya da **?**'e bas) |
+
+**Kısayollar:** Bilgi ekranında `Enter` = İndir, kategori seçiminde `Esc` = Geri, "dosya bulunamadı" ekranında `Ctrl+O` = Dosya seç.
+
+**Exe'nin yanındaki dosyalar:** kategori klasörleri (her birinde `index.csv`, satırı ya da dosyayı silersen bir sonraki çalıştırmada yeniden iner), `webview-data\` (9GAG penceresinin çerezleri ve girişi; silersen ya da **Tarayıcı profilini sıfırla** dersen çıkış yapılır), `settings.json` ve **Anonimleştir** ile oluşan `Your 9GAG data_anon.html` (orijinal dosyaya dokunulmaz).
 
 Teknik dokümanlar (İngilizce) yukarıdaki tabloda. Lisans: [AGPL-3.0-or-later](LICENSE).
